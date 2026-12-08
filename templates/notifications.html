@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Notifications</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+<div class="reports-container">
+    <h1>My Notifications</h1>
+
+    {% for notification in notifications %}
+    <div class="report-card">
+        <p>{{ notification.message }}</p>
+
+        <p>
+            <strong>Status:</strong>
+            {{ "Read" if notification.is_read else "Unread" }}
+        </p>
+
+        <p>{{ notification.created_at.strftime('%d-%m-%Y %H:%M') }}</p>
+
+        {% if not notification.is_read %}
+        <form method="POST" action="{{ url_for('mark_notification_read', notification_id=notification.id) }}">
+            <button type="submit">Mark as Read</button>
+        </form>
+        {% endif %}
+    </div>
+    {% else %}
+    <p>No notifications available.</p>
+    {% endfor %}
+
+    <a href="{{ url_for('dashboard') }}">Back to Dashboard</a>
+</div>
+
+</body>
+</html>

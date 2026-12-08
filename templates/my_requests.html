@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>My Requests</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+<div class="reports-container">
+    <h1>My Sent Requests</h1>
+
+    {% for req in requests %}
+    <div class="report-card">
+        <h3>{{ req.item.title }}</h3>
+        <p><strong>Owner:</strong> {{ req.owner.username }}</p>
+        <p><strong>Message:</strong> {{ req.message }}</p>
+        <p><strong>Status:</strong> {{ req.status|upper }}</p>
+        <p><strong>Date:</strong> {{ req.created_at.strftime('%d-%m-%Y') }}</p>
+    </div>
+    {% else %}
+    <p>You haven't sent any requests yet.</p>
+    {% endfor %}
+
+    <a href="{{ url_for('dashboard') }}">Back to Dashboard</a>
+</div>
+
+</body>
+</html>

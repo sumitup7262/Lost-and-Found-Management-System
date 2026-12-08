@@ -1,0 +1,550 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Arial, sans-serif;
+    background: #f5f7fb;
+    color: #172033;
+}
+
+header {
+    background: #ffffff;
+    padding: 22px 8%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 2px 15px rgba(0,0,0,0.05);
+}
+
+header h2 {
+    color: #3157d5;
+    font-size: 25px;
+}
+
+nav a {
+    text-decoration: none;
+    color: #475569;
+    margin-left: 28px;
+    font-weight: 600;
+}
+
+nav a:hover {
+    color: #3157d5;
+}
+
+.hero {
+    min-height: 580px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 60px 20px;
+    background: linear-gradient(135deg, #eef2ff, #ffffff);
+}
+
+.hero h1 {
+    font-size: 52px;
+    max-width: 750px;
+    color: #172554;
+    margin-bottom: 22px;
+}
+
+.hero p {
+    font-size: 18px;
+    line-height: 1.8;
+    color: #64748b;
+    max-width: 650px;
+    margin-bottom: 35px;
+}
+
+.buttons {
+    display: flex;
+    gap: 15px;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+.btn {
+    display: inline-block;
+    background: #3157d5;
+    color: white;
+    padding: 15px 28px;
+    text-decoration: none;
+    border-radius: 9px;
+    font-weight: 600;
+    transition: 0.3s;
+}
+
+.btn:hover {
+    background: #1e40af;
+    transform: translateY(-3px);
+}
+
+.secondary {
+    background: #0f9d75;
+}
+
+.secondary:hover {
+    background: #087a5c;
+}
+
+footer {
+    background: #172554;
+    color: #cbd5e1;
+    text-align: center;
+    padding: 25px;
+}
+
+/* ===== DASHBOARD STYLING ===== */
+
+.dashboard-container {
+    max-width: 1200px;
+    width: 90%;
+    margin: 50px auto;
+    padding: 35px;
+    background: #ffffff;
+    border-radius: 15px;
+    box-shadow: 0 5px 25px rgba(0, 0, 0, 0.06);
+}
+
+.dashboard-container h1 {
+    color: #172554;
+    font-size: 36px;
+    margin-bottom: 20px;
+}
+
+.dashboard-container h2 {
+    color: #3157d5;
+    font-size: 25px;
+    margin-bottom: 12px;
+}
+
+.dashboard-container > p {
+    color: #64748b;
+    font-size: 16px;
+    margin-bottom: 30px;
+}
+
+.dashboard-cards {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+    margin: 30px 0;
+}
+
+.dashboard-card {
+    background: #f8faff;
+    padding: 28px;
+    border-radius: 12px;
+    border: 1px solid #e2e8f0;
+    transition: 0.3s;
+}
+
+.dashboard-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+}
+
+.dashboard-card h3 {
+    color: #172554;
+    font-size: 21px;
+    margin-bottom: 12px;
+}
+
+.dashboard-card p {
+    color: #64748b;
+    line-height: 1.6;
+    margin-bottom: 20px;
+}
+
+.dashboard-card a {
+    display: inline-block;
+    background: #3157d5;
+    color: white;
+    padding: 11px 18px;
+    text-decoration: none;
+    border-radius: 7px;
+    font-weight: 600;
+}
+
+.dashboard-card a:hover {
+    background: #1e40af;
+}
+
+.dashboard-container > a {
+    display: inline-block;
+    color: #dc2626;
+    text-decoration: none;
+    font-weight: 600;
+    margin-top: 10px;
+}
+
+/* Mobile Responsive */
+
+@media (max-width: 768px) {
+    .dashboard-container {
+        width: 94%;
+        padding: 20px;
+        margin: 25px auto;
+    }
+
+    .dashboard-container h1 {
+        font-size: 27px;
+    }
+
+    .dashboard-cards {
+        grid-template-columns: 1fr;
+    }
+}
+/* MY REPORTS PAGE */
+
+.reports-container {
+    max-width: 1100px;
+    width: 90%;
+    margin: 50px auto;
+    padding: 35px;
+    background: #ffffff;
+    border-radius: 18px;
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.08);
+}
+
+.reports-container h1 {
+    font-size: 32px;
+    margin-bottom: 10px;
+    color: #172033;
+}
+
+.reports-subtitle {
+    color: #64748b;
+    margin-bottom: 30px;
+}
+
+.reports-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 25px;
+}
+
+.report-card {
+    background: white;
+    padding: 25px;
+    border-radius: 15px;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.07);
+    border: 1px solid #e8edf5;
+    transition: 0.3s;
+}
+
+.report-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.12);
+}
+
+.report-card h3 {
+    font-size: 21px;
+    margin-bottom: 15px;
+    color: #172033;
+}
+
+.report-card p {
+    margin: 10px 0;
+    color: #475569;
+    line-height: 1.6;
+}
+
+.report-badge {
+    display: inline-block;
+    padding: 6px 12px;
+    border-radius: 20px;
+    background: #e0edff;
+    color: #2563eb;
+    font-size: 13px;
+    font-weight: 600;
+}
+/* Lost and Found Badge Colors */
+
+.report-badge.lost {
+    background: #fee2e2;
+    color: #dc2626;
+}
+
+.report-badge.found {
+    background: #dcfce7;
+    color: #16a34a;
+}
+.report-back {
+    display: inline-block;
+    margin-top: 30px;
+    padding: 12px 22px;
+    background: #2563eb;
+    color: white;
+    text-decoration: none;
+    border-radius: 8px;
+}
+/* MY REPORTS PAGE */
+
+.reports-container {
+    max-width: 1100px;
+    margin: 60px auto;
+    padding: 30px;
+}
+
+.reports-container h1 {
+    font-size: 36px;
+    color: #172554;
+    margin-bottom: 12px;
+}
+
+.reports-container > p {
+    color: #64748b;
+    font-size: 16px;
+    margin-bottom: 35px;
+}
+
+.reports-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 25px;
+}
+
+.report-card {
+    background: #ffffff;
+    padding: 28px;
+    border-radius: 16px;
+    border: 1px solid #e2e8f0;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.06);
+    transition: 0.3s ease;
+}
+
+.report-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 15px 30px rgba(0, 0, 0, 0.12);
+}
+
+.report-card h3 {
+    font-size: 23px;
+    color: #1e293b;
+    margin-bottom: 18px;
+}
+
+.report-badge {
+    display: inline-block;
+    padding: 7px 15px;
+    border-radius: 20px;
+    background: #dbeafe;
+    color: #1d4ed8;
+    font-size: 12px;
+    font-weight: bold;
+    margin-bottom: 18px;
+}
+
+.report-card p {
+    color: #475569;
+    margin-bottom: 15px;
+    line-height: 1.6;
+}
+
+.report-back {
+    display: inline-block;
+    margin-top: 30px;
+    color: #2563eb;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.report-back:hover {
+    text-decoration: underline;
+}
+/* SEARCH FORM */
+
+.search-form {
+    display: flex;
+    gap: 10px;
+    margin: 25px 0;
+}
+
+.search-form input {
+    flex: 1;
+    padding: 12px;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    font-size: 15px;
+}
+
+.search-form button {
+    padding: 12px 22px;
+    background: #2563eb;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+.search-form button:hover {
+    background: #1d4ed8;
+}
+/* CATEGORY FILTER */
+
+.filter-form {
+    display: flex;
+    gap: 10px;
+    margin: 15px 0 25px;
+}
+
+.filter-form select {
+    flex: 1;
+    padding: 12px;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    font-size: 15px;
+}
+
+.filter-form button {
+    padding: 12px 22px;
+    background: #16a34a;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+.filter-form button:hover {
+    background: #15803d;
+}
+/* ADMIN DASHBOARD */
+
+.admin-container {
+    max-width: 1200px;
+    margin: 40px auto;
+    padding: 30px;
+    background: #ffffff;
+    border-radius: 15px;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+}
+
+.admin-container h1 {
+    text-align: center;
+    color: #1e293b;
+    font-size: 32px;
+}
+
+.admin-container h2 {
+    color: #2563eb;
+    margin: 25px 0 15px;
+}
+
+.admin-container .dashboard-card,
+.admin-container .report-card {
+    border-radius: 12px;
+    border: 1px solid #e2e8f0;
+    padding: 20px;
+    margin-bottom: 15px;
+    transition: 0.3s;
+}
+
+.admin-container .dashboard-card:hover,
+.admin-container .report-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+}
+/* ADMIN RESPONSIVE DESIGN */
+
+@media (max-width: 768px) {
+
+    .admin-container {
+        width: 94%;
+        margin: 20px auto;
+        padding: 18px;
+    }
+
+    .admin-container h1 {
+        font-size: 25px;
+    }
+
+    .admin-container h2 {
+        font-size: 20px;
+    }
+
+    .admin-container .dashboard-cards {
+        grid-template-columns: 1fr;
+    }
+
+    .admin-container .dashboard-card,
+    .admin-container .report-card {
+        padding: 15px;
+    }
+
+    .admin-container button {
+        width: 100%;
+    }
+}
+/* PROFESSIONAL ADMIN DASHBOARD */
+
+.admin-container {
+    max-width: 1200px;
+    margin: 40px auto;
+    padding: 30px;
+    background: #f8fafc;
+    border-radius: 16px;
+}
+
+.admin-container h1 {
+    color: #0f172a;
+    margin-bottom: 30px;
+}
+
+.admin-container h2 {
+    color: #1e40af;
+    border-left: 4px solid #2563eb;
+    padding-left: 12px;
+}
+
+.admin-container .dashboard-cards {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+}
+
+.admin-container .dashboard-card,
+.admin-container .report-card {
+    background: white;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    padding: 22px;
+    box-shadow: 0 3px 10px rgba(0,0,0,0.04);
+    transition: 0.3s;
+}
+
+.admin-container .dashboard-card:hover,
+.admin-container .report-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 20px rgba(0,0,0,0.09);
+}
+
+.admin-container button {
+    background: #2563eb;
+    color: white;
+    border: none;
+    padding: 10px 16px;
+    border-radius: 7px;
+    cursor: pointer;
+}
+
+.admin-container button:hover {
+    background: #1d4ed8;
+}
+
+@media (max-width: 768px) {
+    .admin-container .dashboard-cards {
+        grid-template-columns: 1fr;
+    }
+
+    .admin-container {
+        width: 94%;
+        padding: 18px;
+    }
+}

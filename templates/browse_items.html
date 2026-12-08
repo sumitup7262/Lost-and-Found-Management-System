@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Browse Items - Lost & Found</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+<div class="reports-container">
+
+    <h1>Browse All Items</h1>
+    <p class="reports-subtitle">Find lost and found items.</p>
+
+    <form action="{{ url_for('browse_items') }}" method="GET" class="search-form">
+
+        <input type="text" name="q"
+               placeholder="Search item..."
+               value="{{ request.args.get('q', '') }}">
+
+        <input type="text" name="location"
+               placeholder="Enter location"
+               value="{{ request.args.get('location', '') }}">
+
+        <select name="category">
+            <option value="">All Categories</option>
+            <option value="Electronics">Electronics</option>
+            <option value="Documents">Documents</option>
+            <option value="Clothing">Clothing</option>
+            <option value="Accessories">Accessories</option>
+            <option value="Other">Other</option>
+        </select>
+
+        <button type="submit">Search & Filter</button>
+
+    </form>
+
+    {% with messages = get_flashed_messages() %}
+        {% if messages %}
+            {% for message in messages %}
+                <p class="flash-message">{{ message }}</p>
+            {% endfor %}
+        {% endif %}
+    {% endwith %}
+
+    {% if items %}
+
+    <div class="reports-grid">
+
+        {% for item in items %}
+
+        <div class="report-card">
+
+            <h3>{{ item.title }}</h3>
+
+            <span class="report-badge {{ item.item_type|lower }}">
+                {{ item.item_type|upper }}
+            </span>
+
+            <p><strong>Description:</strong> {{ item.description }}</p>
+            <p><strong>Category:</strong> {{ item.category }}</p>
+            <p><strong>Location:</strong> {{ item.location }}</p>
+            <p><strong>Date:</strong> {{ item.created_at.strftime('%d-%m-%Y') }}</p>
+            <p><strong>Reported By:</strong> {{ item.owner.username }}</p>
+
+            <hr>
+
+            <form method="POST"
+                  action="{{ url_for('send_return_request', item_id=item.id) }}">
+
+                <textarea name="message"
+                          placeholder="Write a message to the item owner..."
+                          required></textarea>
+
+                <button type="submit">Contact Owner / Send Request</button>
+
+            </form>
+
+        </div>
+
+        {% endfor %}
+
+    </div>
+
+    {% else %}
+
+    <p>No matching items found.</p>
+
+    {% endif %}
+
+    <br>
+
+    <a href="{{ url_for('dashboard') }}">Back to Dashboard</a>
+
+</div>
+
+</body>
+</html>

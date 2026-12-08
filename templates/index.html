@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Lost & Found System</title>
+
+    <link rel="stylesheet"
+    href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+    <header>
+        <h2>Lost & Found</h2>
+
+        <nav>
+            <a href="/">Home</a>
+            <a href="/login">Login</a>
+            <a href="/register">Register</a>
+        </nav>
+    </header>
+
+    <section class="hero">
+
+        <h1>Lost Something? Find It Here!</h1>
+
+        <p>
+            A smart platform to report lost and found items.
+            Help people reconnect with their belongings.
+        </p>
+
+        <div class="buttons">
+            <a href="/login" class="btn">Report Lost Item</a>
+            <a href="/login" class="btn secondary">Report Found Item</a>
+        </div>
+
+    </section>
+
+    <footer>
+        <p>© 2026 Lost & Found Management System</p>
+    </footer>
+
+</body>
+</html>

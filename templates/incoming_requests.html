@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Incoming Requests</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+<div class="reports-container">
+    <h1>Incoming Return Requests</h1>
+
+    {% for req in requests %}
+    <div class="report-card">
+        <h3>{{ req.item.title }}</h3>
+        <p><strong>Requested By:</strong> {{ req.requester.username }}</p>
+        <p><strong>Message:</strong> {{ req.message }}</p>
+        <p><strong>Status:</strong> {{ req.status|upper }}</p>
+
+        {% if req.status == "pending" %}
+        <form method="POST" action="{{ url_for('respond_request', request_id=req.id) }}">
+            <button type="submit" name="action" value="accept">Accept</button>
+            <button type="submit" name="action" value="reject">Reject</button>
+        </form>
+        {% endif %}
+    </div>
+    {% else %}
+    <p>No incoming requests found.</p>
+    {% endfor %}
+
+    <a href="{{ url_for('dashboard') }}">Back to Dashboard</a>
+</div>
+
+</body>
+</html>

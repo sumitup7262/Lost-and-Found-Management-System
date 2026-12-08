@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Edit Report</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+<div class="reports-container">
+
+    <h1>Edit Your Report</h1>
+
+    <form method="POST">
+
+        <label>Item Title</label>
+        <input type="text" name="title" value="{{ item.title }}" required>
+
+        <label>Description</label>
+        <textarea name="description" required>{{ item.description }}</textarea>
+
+        <label>Category</label>
+        <input type="text" name="category" value="{{ item.category }}" required>
+
+        <label>Location</label>
+        <input type="text" name="location" value="{{ item.location }}" required>
+
+        <label>Item Type</label>
+        <select name="item_type" required>
+            <option value="Lost" {% if item.item_type == 'Lost' %}selected{% endif %}>Lost</option>
+            <option value="Found" {% if item.item_type == 'Found' %}selected{% endif %}>Found</option>
+        </select>
+
+        <button type="submit">Update Report</button>
+
+    </form>
+
+    <br>
+    <a href="{{ url_for('my_reports') }}">Back to My Reports</a>
+
+</div>
+
+</body>
+</html>

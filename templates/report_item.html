@@ -1,0 +1,45 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Report Item - Lost & Found</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+    <div class="dashboard-container">
+        <h1>Report an Item</h1>
+        <p>Submit details about a lost or found item.</p>
+
+        <form method="POST" action="{{ url_for('report_item') }}">
+
+            <label>Item Type</label>
+            <select name="item_type" required>
+                <option value="">Select Item Type</option>
+                <option value="lost">Lost Item</option>
+                <option value="found">Found Item</option>
+            </select>
+
+            <label>Item Name</label>
+            <input type="text" name="title" required>
+
+            <label>Description</label>
+            <textarea name="description" required></textarea>
+
+            <label>Category</label>
+            <input type="text" name="category" required>
+
+            <label>Location</label>
+            <input type="text" name="location" required>
+
+            <button type="submit">Submit Report</button>
+
+        </form>
+
+        <a href="{{ url_for('dashboard') }}">Back to Dashboard</a>
+    </div>
+
+</body>
+</html>
