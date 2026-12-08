@@ -1,3 +1,4 @@
+import os
 from functools import wraps
 from flask import Flask, render_template, request, redirect, url_for, session, flash
 from models import db, User, Item, ReturnRequest, Notification
@@ -5,7 +6,7 @@ from werkzeug.security import generate_password_hash, check_password_hash
 
 app = Flask(__name__)
 
-app.config["SECRET_KEY"] = "change-this-secret-key"
+app.config["SECRET_KEY"] = os.environ.get("SECRET_KEY", "dev-secret-key")
 
 app.config["SQLALCHEMY_DATABASE_URI"] = "sqlite:///lost_found.db"
 app.config["SQLALCHEMY_TRACK_MODIFICATIONS"] = False
